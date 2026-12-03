@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 import { logger } from './middleware/logger.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -6,7 +8,6 @@ import { errors } from 'celebrate';
 import authRouter from './routes/authRoutes.js';
 import cookieParser from 'cookie-parser';
 
-import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 
