@@ -7,6 +7,7 @@ import notesRouter from './routes/notesRoutes.js';
 import { errors } from 'celebrate';
 import authRouter from './routes/authRoutes.js';
 import cookieParser from 'cookie-parser';
+import userRouter from './routes/userRoutes.js';
 
 import express from 'express';
 import cors from 'cors';
@@ -23,6 +24,8 @@ app.use(logger);
 app.use(cookieParser());
 
 app.use(notesRouter);
+
+app.use(userRouter);
 
 app.use(authRouter);
 
