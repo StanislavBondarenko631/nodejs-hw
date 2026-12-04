@@ -82,6 +82,10 @@ export const refreshUserSession = async (req, res) => {
   const isTokenExpired = new Date() > session.refreshTokenValidUntil;
 
   if (isTokenExpired) {
+    await Session.deleteOne({ _id: sessionId });
+    res.clearCookie('sessionId');
+    res.clearCookie('accessToken');
+    res.clearCookie('refreshToken');
     throw createHttpError(401, 'Session token expired');
   }
 
@@ -122,6 +126,7 @@ export const requestResetEmail = async (req, res) => {
 
   try {
     await sendEmail({
+      from: process.env.SMTP_FROM,
       to: email,
       subject: 'Reset your password',
       html,
